@@ -76,6 +76,7 @@ Google Gemini	Large Language Model
 Maven	Dependency management
 HTML, CSS, JavaScript	Frontend
 REST API	Frontend-backend communication
+Spring Data JPA + MySQL	Persisting recommendation history
 
 💻 5. Prerequisites
 
@@ -87,8 +88,9 @@ You need:
 * VS Code or IntelliJ IDEA
 * Internet connection
 * Google Gemini API key
+* MySQL with the `baristacoffee` database
 
-No Node.js, Python, Docker or database is required.
+No Node.js, Python or Docker is required.
 
 🚀 6. Getting Started
 
@@ -118,20 +120,33 @@ $env:GOOGLE_API_KEY="YOUR_GEMINI_API_KEY"
 
 Replace the placeholder with your actual API key.
 
-Step 4 — Verify Application Configuration
+Step 4 — Configure MySQL
 
-Open:
+The app connects to MySQL at `localhost:3306` and uses the existing `baristacoffee` database. Set both variables in the same terminal used to start the app. Do not put database credentials in source files.
 
-src/main/resources/application.properties
+macOS — Terminal
 
-It should contain:
+```sh
+export DB_USERNAME="root"
+export DB_PASSWORD="YOUR_MYSQL_PASSWORD"
+```
 
-spring.ai.google.genai.api-key=${GOOGLE_API_KEY}
-spring.ai.google.genai.chat.model=gemini-3.5-flash-lite
+Windows — PowerShell
 
-Never hardcode your API key in this file.
+```powershell
+$env:DB_USERNAME="root"
+$env:DB_PASSWORD="YOUR_MYSQL_PASSWORD"
+```
 
-Step 5 — Run the Application
+Hibernate updates the entity mapping when the app starts. Existing rows are not replaced.
+
+Step 5 — Verify Application Configuration
+
+Open `src/main/resources/application.properties` and confirm it refers to `GOOGLE_API_KEY`, `DB_USERNAME`, and `DB_PASSWORD` environment variables. Never hardcode API or database credentials in this file.
+
+Recommendation history is available as JSON from `GET /coffee/history`, `GET /coffee/history/{id}`, and `GET /coffee/history/mood/{mood}`.
+
+Step 6 — Run the Application
 
 macOS
 
@@ -144,7 +159,7 @@ Windows — PowerShell
 
 Wait until Spring Boot starts successfully. Keep the terminal running.
 
-Step 6 — Open the Application
+Step 7 — Open the Application
 
 Visit:
 
